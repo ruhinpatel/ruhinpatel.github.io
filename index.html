@@ -36,7 +36,7 @@
 }}
 /* end palette */
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:4.25rem}
+html{-webkit-text-size-adjust:100%;scroll-padding:4.25rem 0 1rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Atkinson Next",system-ui,sans-serif}
 .wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
@@ -63,6 +63,8 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .bar a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .bar a:focus-visible{outline-offset:-3px}
 .bar li a[aria-current]{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+/* five links do not fit on one line on the smallest phones */
+@media (max-width:22.49rem){.bar .roomy{display:none}}
 @media (max-height:26rem){.bar{position:static}html{scroll-padding-top:0}}
 
 /* bands: every section sits on its own surface, with a line where it starts */
@@ -167,8 +169,14 @@ sub{font-size:.72em;line-height:0}
 .did li+li{margin-top:.7rem}
 .did li::marker{color:var(--mute)}
 
+/* skills: the same rows, set tighter, with the group name on the left */
+.skill{padding:1rem 0 1.05rem}
+.skill h3{font-size:1.0625rem;line-height:1.55;letter-spacing:0}
+.used{color:var(--mute);font-size:.9375rem}
+.used a{padding:.25rem 0;color:inherit;white-space:nowrap}
+
 /* contact */
-.box{background:var(--tint);border-radius:16px;padding:1.75rem 1.25rem}
+.box{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:1.75rem 1.25rem}
 .box h2{margin-bottom:1rem}
 .reach{display:grid;gap:.35rem 2rem}
 .reach a{display:block;padding:.6rem 0;font-size:1.125rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere;text-decoration:none}
@@ -192,6 +200,7 @@ sub{font-size:.72em;line-height:0}
   .row .when{grid-column:1;grid-row:1}
   .row h3{grid-row:1}
   .row .was,.row .was+.when{grid-row:3}
+  .skill h3{grid-column:1}
   .row .was+.when{margin-top:.6rem}
   .more{margin-left:17.5rem}
   .reach{grid-template-columns:1fr 1fr}
@@ -230,6 +239,7 @@ sub{font-size:.72em;line-height:0}
   <nav aria-label="Sections"><ul>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li class="roomy"><a href="#skills">Skills</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul></nav>
@@ -246,7 +256,7 @@ sub{font-size:.72em;line-height:0}
     <li><a class="solid" href="Ruhin_Patel_Resume.pdf">Resume (PDF)</a></li>
   </ul>
   <nav class="glance" aria-label="Projects and results"><ul>
-    <li><a href="#job-pipeline"><b>Job Discovery and Ranking Pipeline</b> <span>Cut 30 sample postings to 9 worth reading.</span></a></li>
+    <li><a href="#job-pipeline"><b>Job Discovery and Ranking Pipeline</b> <span>Cut 30 sample postings to 9 for review.</span></a></li>
     <li><a href="#madness"><b>MADNESS Performance Pipeline</b> <span>16 processes ran up to 65% slower than 2.</span></a></li>
     <li><a href="#yelp"><b>Yelp Sentiment Analysis with Explainable AI</b> <span>Raised accuracy from 70% to 80%.</span></a></li>
   </ul></nav>
@@ -292,7 +302,7 @@ sub{font-size:.72em;line-height:0}
   <div class="out">
     <strong class="label">Result</strong>
     <p class="key">More processes did not mean faster.</p>
-    <p>On the same 96 cores, 16 MPI processes were slower than 2 for all five small molecules I tested, by 11% to 65%. Four processes were fastest for four of the five. The likely cause is the cost of communication between processes.</p>
+    <p>On the same 96 Intel cores, 16 MPI processes were slower than 2 for all five small molecules I tested, by 11% to 65%. Four processes were fastest for four of the five. The likely cause is the cost of communication between processes.</p>
     <figure>
     <table>
       <caption>Run time in seconds, lower is better. The solid cell is the fastest in each row.</caption>
@@ -315,7 +325,7 @@ sub{font-size:.72em;line-height:0}
     <ul class="tags" aria-label="Technologies"><li>Python</li><li>scikit-learn</li><li>pandas</li><li>NLTK</li><li>SHAP</li><li>LIME</li><li>Alibi</li></ul>
     <ul class="links"><li><a href="https://github.com/ruhinpatel/yelp-sentiment-xai">Code<span class="vh"> for the Yelp sentiment project</span><svg class="go" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li></ul>
     <p><strong class="label">Problem</strong> A model can label a review positive or negative without showing why.</p>
-    <p><strong class="label">What I built</strong> A classifier trained on a balanced set of 20,000 Yelp reviews, with SHAP, LIME, partial dependence and anchor explanations to show what drives its predictions.</p>
+    <p><strong class="label">What I built</strong> A classifier built on a balanced set of 20,000 Yelp reviews, with SHAP, LIME, partial dependence and anchor explanations to show what drives its predictions.</p>
   </div>
   <div class="out">
     <strong class="label">Result</strong>
@@ -335,13 +345,13 @@ sub{font-size:.72em;line-height:0}
 <div class="others">
 <h3>More projects</h3>
 <ul>
-  <li>
+  <li id="url-shortener">
     <h4>URL Shortener</h4>
     <p>A link shortening service with caching, rate limiting and click analytics.</p>
     <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li></ul>
     <p class="links"><a href="https://github.com/ruhinpatel/url-shortener">Code<span class="vh"> for the URL shortener</span><svg class="go" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></p>
   </li>
-  <li>
+  <li id="fitness-center">
     <h4>Fitness Center Database</h4>
     <p>A web app over a normalized 8-table database for managing centers, sessions and trainers.</p>
     <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQL</li></ul>
@@ -359,7 +369,7 @@ sub{font-size:.72em;line-height:0}
 
 <section class="band alt" id="experience" aria-labelledby="h-experience"><div class="wrap">
 <h2 id="h-experience">Experience</h2>
-<article class="row">
+<article class="row" id="iacs">
   <h3>Research Support Specialist</h3>
   <p class="when">September 2025 to present</p>
   <p class="org">Stony Brook University, Institute for Advanced Computational Science (IACS), Stony Brook, NY</p>
@@ -373,7 +383,7 @@ sub{font-size:.72em;line-height:0}
     <li>Built a Python MCP server with 13 tools for inspecting HDF5 files and managing Slurm jobs over SSH.</li>
   </ul>
 </article>
-<article class="row">
+<article class="row" id="yoloh">
   <h3>Data Scientist Intern</h3>
   <p class="when">May 2024 to January 2025</p>
   <p class="org">Yoloh Inc., Columbus, OH</p>
@@ -393,7 +403,31 @@ sub{font-size:.72em;line-height:0}
 <p class="more"><a href="Ruhin_Patel_Resume.pdf">See the full resume (PDF)<svg class="go" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></p>
 </div></section>
 
-<section class="band" id="education" aria-labelledby="h-education"><div class="wrap">
+<section class="band" id="skills" aria-labelledby="h-skills"><div class="wrap">
+<h2 id="h-skills">Skills</h2>
+<article class="row skill">
+  <h3>Backend</h3>
+  <p class="tools">FastAPI, PostgreSQL, Redis, AWS Lambda, Docker</p>
+  <p class="used">Used in: <a href="#url-shortener">URL Shortener</a>, <a href="#yoloh">Yoloh</a></p>
+</article>
+<article class="row skill">
+  <h3>Data</h3>
+  <p class="tools">Python, SQL, pandas, GitHub Actions</p>
+  <p class="used">Used in: <a href="#job-pipeline">Job Discovery Pipeline</a>, <a href="#yelp">Yelp Sentiment</a>, <a href="#fitness-center">Fitness Center Database</a></p>
+</article>
+<article class="row skill">
+  <h3>Machine learning</h3>
+  <p class="tools">PyTorch, scikit-learn, LoRA fine-tuning, SHAP</p>
+  <p class="used">Used in: <a href="#iacs">IACS research</a>, <a href="#yelp">Yelp Sentiment</a></p>
+</article>
+<article class="row skill">
+  <h3>HPC</h3>
+  <p class="tools">C++, Slurm, MPI, HDF5</p>
+  <p class="used">Used in: <a href="#madness">MADNESS Pipeline</a>, <a href="#iacs">IACS research</a></p>
+</article>
+</div></section>
+
+<section class="band alt" id="education" aria-labelledby="h-education"><div class="wrap">
 <h2 id="h-education">Education</h2>
 <article class="row">
   <h3>MS in Data Science</h3>
@@ -407,7 +441,7 @@ sub{font-size:.72em;line-height:0}
 </article>
 </div></section>
 
-<section class="band alt" id="contact" aria-labelledby="h-contact"><div class="wrap"><div class="box">
+<section class="band" id="contact" aria-labelledby="h-contact"><div class="wrap"><div class="box">
 <h2 id="h-contact">Contact</h2>
 <ul class="reach">
   <li><a href="mailto:ruhinpatel323@gmail.com"><span>Email</span> <b>ruhinpatel323@gmail.com</b></a></li>
@@ -420,24 +454,26 @@ sub{font-size:.72em;line-height:0}
 <script>
 /* Optional extra: marks the current section in the top bar. The links work without it. */
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.bar li a')),held=null,queued=false;
-  function target(a){return document.getElementById(a.hash.slice(1))}
+  var links=[].slice.call(document.querySelectorAll('.bar li a')),parts=[].slice.call(document.querySelectorAll('main section[id]')),held=null,queued=false;
+  function link(id){return links.filter(function(a){return a.hash==='#'+id})[0]||null}
   function mark(){
     queued=false;
     var root=document.documentElement,max=root.scrollHeight-innerHeight,now=held;
-    /* the reading line moves from the top of the window to the bottom as the page scrolls, so short last sections still get a turn */
-    var line=80+(innerHeight-80)*(max>0?Math.min(1,scrollY/max):1);
-    if(!now)links.forEach(function(a){if(target(a).getBoundingClientRect().top<=line)now=a});
+    /* the reading line sits a third of the way down the window, then drops to the bottom over the last screen, so short last sections still get a turn */
+    var third=innerHeight/3,line=third+(innerHeight-third)*Math.max(0,1-(max-scrollY)/innerHeight);
+    /* on the smallest phones Skills has no visible link, so nothing is marked there */
+    if(!now)parts.forEach(function(s){if(s.getBoundingClientRect().top<=line)now=link(s.id)});
     if(scrollY<40&&!held)now=null;
     links.forEach(function(a){a===now?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
   }
   function queue(){if(!queued){queued=true;requestAnimationFrame(mark)}}
-  function hold(){held=links.filter(function(a){return a.hash===location.hash})[0]||null;queue()}
+  /* after a jump, mark the section that holds the target until the reader scrolls */
+  function hold(hash){var t=document.getElementById(hash.slice(1)),s=t&&t.closest('section');held=s&&link(s.id);queue()}
   function release(){held=null}
-  links.forEach(function(a){a.addEventListener('click',function(){held=a;queue()})});
+  document.querySelectorAll('main a[href^="#"],.bar a').forEach(function(a){a.addEventListener('click',function(){hold(a.hash)})});
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(e){addEventListener(e,release,{passive:true})});
-  addEventListener('hashchange',hold);addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
-  hold();
+  addEventListener('hashchange',function(){hold(location.hash)});addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+  hold(location.hash);
 })();
 </script>
 </body>
