@@ -75,10 +75,6 @@ h2{font-size:clamp(1.8rem,1.6rem + .9vw,2.4rem);line-height:1.15;font-weight:750
 .marks rect{stroke-width:1.5px;vector-effect:non-scaling-stroke}
 .s{fill:var(--accent);stroke:var(--accent)}
 .o{fill:transparent;stroke:var(--hollow)}
-@media (prefers-reduced-motion:no-preference){
-  .top .o{animation:drop .9s .35s ease-out backwards}
-  @keyframes drop{from{fill:var(--accent);stroke:var(--accent)}}
-}
 
 /* opening */
 .top{background:var(--card);padding:1.5rem 0 2rem}
@@ -91,9 +87,7 @@ h1{font-size:clamp(2.625rem,1.9rem + 3.2vw,4.5rem);line-height:1.02;font-weight:
 .links .solid{background:var(--accent);color:var(--on-accent)}
 .links .solid:hover,.links .outline:hover{text-decoration:underline;text-decoration-thickness:2px}
 .top .links{margin-top:.35rem;gap:0 1rem}
-.sieve{margin-top:.75rem}
 figcaption,caption{color:var(--mute);font-size:.9375rem;line-height:1.45}
-.sieve figcaption{margin-top:.5rem}
 .glance{margin-top:1.1rem;border-bottom:1px solid var(--line)}
 .glance li{border-top:1px solid var(--line)}
 .glance a{display:block;padding:.6rem 0;color:var(--ink);text-decoration:none;line-height:1.35}
@@ -226,7 +220,7 @@ sub{font-size:.72em;line-height:0}
   :root{--accent:CanvasText;--hollow:CanvasText;--on-accent:Canvas}
   .bar li a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
 }
-@media print{.top .o{animation:none}.bar{display:none}.card,.row{break-inside:avoid}}
+@media print{.bar{display:none}.card,.row{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -251,10 +245,6 @@ sub{font-size:.72em;line-height:0}
     <li><a href="mailto:ruhinpatel323@gmail.com">Email</a></li>
     <li><a class="solid" href="Ruhin_Patel_Resume.pdf">Resume (PDF)</a></li>
   </ul>
-  <figure class="sieve">
-    <svg class="marks" viewBox="1.2 0 297.6 13" role="img" aria-label="A row of 30 marks, one for each sample job posting in the order it arrives. 9 are solid, meaning kept. 21 are hollow, meaning dropped."><rect class="s" x="1.5" y="1.5" width="7" height="10"/><rect class="o" x="11.5" y="1.5" width="7" height="10"/><rect class="o" x="21.5" y="1.5" width="7" height="10"/><rect class="o" x="31.5" y="1.5" width="7" height="10"/><rect class="o" x="41.5" y="1.5" width="7" height="10"/><rect class="s" x="51.5" y="1.5" width="7" height="10"/><rect class="o" x="61.5" y="1.5" width="7" height="10"/><rect class="o" x="71.5" y="1.5" width="7" height="10"/><rect class="s" x="81.5" y="1.5" width="7" height="10"/><rect class="o" x="91.5" y="1.5" width="7" height="10"/><rect class="o" x="101.5" y="1.5" width="7" height="10"/><rect class="o" x="111.5" y="1.5" width="7" height="10"/><rect class="o" x="121.5" y="1.5" width="7" height="10"/><rect class="o" x="131.5" y="1.5" width="7" height="10"/><rect class="o" x="141.5" y="1.5" width="7" height="10"/><rect class="o" x="151.5" y="1.5" width="7" height="10"/><rect class="o" x="161.5" y="1.5" width="7" height="10"/><rect class="s" x="171.5" y="1.5" width="7" height="10"/><rect class="s" x="181.5" y="1.5" width="7" height="10"/><rect class="o" x="191.5" y="1.5" width="7" height="10"/><rect class="s" x="201.5" y="1.5" width="7" height="10"/><rect class="o" x="211.5" y="1.5" width="7" height="10"/><rect class="o" x="221.5" y="1.5" width="7" height="10"/><rect class="s" x="231.5" y="1.5" width="7" height="10"/><rect class="o" x="241.5" y="1.5" width="7" height="10"/><rect class="s" x="251.5" y="1.5" width="7" height="10"/><rect class="o" x="261.5" y="1.5" width="7" height="10"/><rect class="o" x="271.5" y="1.5" width="7" height="10"/><rect class="o" x="281.5" y="1.5" width="7" height="10"/><rect class="s" x="291.5" y="1.5" width="7" height="10"/></svg>
-    <figcaption>Solid marks are the sample job postings my pipeline kept.</figcaption>
-  </figure>
   <nav class="glance" aria-label="Projects and results"><ul>
     <li><a href="#job-pipeline"><b>Job Discovery and Ranking Pipeline</b> <span>Cut 30 sample postings to 9 worth reading.</span></a></li>
     <li><a href="#madness"><b>MADNESS Performance Pipeline</b> <span>16 processes ran up to 65% slower than 2.</span></a></li>
