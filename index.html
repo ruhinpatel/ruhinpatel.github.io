@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ruhin Patel, Software Engineer</title>
+<meta name="description" content="Ruhin Patel is a software engineer who builds data pipelines, backend services and machine learning tools, mostly in Python and C++. See projects, experience and resume.">
+<link rel="canonical" href="https://ruhinpatel.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruhinpatel.github.io/">
+<meta property="og:site_name" content="Ruhin Patel">
+<meta property="og:title" content="Ruhin Patel, Software Engineer">
+<meta property="og:description" content="Ruhin Patel is a software engineer who builds data pipelines, backend services and machine learning tools, mostly in Python and C++. See projects, experience and resume.">
+<meta property="og:image" content="https://ruhinpatel.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ruhin Patel, software engineer, above a row of 30 marks, 9 solid and 21 hollow.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#E6EAE8">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0F1916">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/atkinson-next-plain-zero.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-plain-zero.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --bg:#E6EAE8; --ink:#16211D; --mute:#4A5853; --hollow:#5F6E69;
+  --kept:#B53C0C; --on-kept:#FFFFFF; --rule:#BCC7C3;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F1916; --ink:#E4EAE7; --mute:#A3B2AC; --hollow:#84958E;
+  --kept:#FF8B52; --on-kept:#0F1916; --rule:#33433D;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Atkinson Next",system-ui,sans-serif}
+.page{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid var(--kept);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* marks: solid = kept, hollow = dropped */
+.marks{display:block;width:100%;height:auto;overflow:visible}
+.marks rect{stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.s{fill:var(--kept);stroke:var(--kept)}
+.o{fill:transparent;stroke:var(--hollow)}
+@media (prefers-reduced-motion:no-preference){
+  .top .o{animation:drop .9s .35s ease-out backwards}
+  @keyframes drop{from{fill:var(--kept);stroke:var(--kept)}}
+}
+
+.top{padding-top:2rem}
+h1{font-size:clamp(3rem,1.6rem + 6vw,6rem);line-height:.98;font-weight:800;letter-spacing:-.035em}
+.what{font-size:clamp(1.1875rem,1.05rem + .75vw,1.625rem);line-height:1.35;max-width:36ch;margin-top:.85rem;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;gap:0 1.15rem;margin-top:.6rem}
+.links a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
+.sieve{margin-top:1.1rem}
+.sieve figcaption{margin-top:.6rem;color:var(--mute);font-size:.9375rem;line-height:1.45}
+
+h2{font-size:1.0625rem;font-weight:600;color:var(--mute);line-height:1.3}
+section{margin-top:2.25rem}
+h3{font-size:clamp(1.5rem,1.3rem + .9vw,2rem);line-height:1.15;font-weight:750;letter-spacing:-.015em;text-wrap:balance}
+.proj{margin-top:.75rem}
+.proj+.proj{margin-top:4rem}
+.proj .links{margin-top:.1rem}
+.in p{margin-top:.75rem;max-width:62ch}
+.out{margin-top:1.5rem}
+.lead{font-size:clamp(1.5rem,1.3rem + .9vw,2rem);line-height:1.22;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+.out p+p{margin-top:.75rem;max-width:62ch}
+.out .tag{display:block;font-weight:700}
+.out figure{margin-top:1.75rem}
+
+.funnel li+li{margin-top:.8rem}
+.lab{display:block;font-size:.9375rem;line-height:1.3;margin-bottom:.3rem}
+.lab b{font-weight:750}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.9375rem;padding-bottom:.6rem}
+th{font-weight:600;text-align:left}
+thead th{font-size:.9375rem;line-height:1.25;vertical-align:bottom;padding:0 0 .5rem}
+thead th+th,td{text-align:right}
+tbody th,td{border-top:1px solid var(--rule);padding:.3rem 0}
+td span.t,td span.fast{display:inline-block;padding:.12rem .55rem;border:1.5px solid transparent}
+thead th+th{padding-right:.6rem}
+td span.fast{background:var(--kept);border-color:var(--kept);color:var(--on-kept);font-weight:700}
+sub{font-size:.72em;line-height:0}
+
+.job{margin-top:.75rem}
+.job+.job{margin-top:2.75rem}
+.job h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.005em}
+.role{margin-top:.5rem}
+.role span{display:block;color:var(--mute)}
+.did{margin-top:1rem}
+.did li{max-width:64ch}
+.did li+li{margin-top:.65rem}
+.did{list-style:disc;padding-left:1.1rem}
+.did li::marker{color:var(--mute)}
+footer{margin-top:3rem;padding:.75rem 0 2.5rem;border-top:1px solid var(--rule)}
+footer .links{margin-top:0}
+
+@media (min-width:56rem){
+  .top{padding-top:4.5rem}
+  .links{gap:0 1.75rem}
+  .sieve{margin-top:2.25rem}
+  .sieve figcaption{font-size:1.0625rem;margin-top:.9rem}
+  section{margin-top:5.5rem}
+  .proj,.job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:4.5rem;margin-top:1.25rem}
+  .proj+.proj{margin-top:6.5rem}
+  .job+.job{margin-top:3.5rem}
+  .out,.did{margin-top:0}
+  footer{margin-top:5.5rem;padding:1.25rem 0 4rem}
+}
+@media (forced-colors:active){
+  .marks,td span.fast{forced-color-adjust:none}
+  :root{--kept:CanvasText;--hollow:CanvasText;--on-kept:Canvas}
+}
+@media print{.top .o{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <h1>Ruhin Patel</h1>
+  <p class="what">I am a software engineer who builds data pipelines, backend services and machine learning tools, mostly in Python and C++.</p>
+  <nav aria-label="Profile links"><ul class="links">
+    <li><a href="https://github.com/ruhinpatel">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/ruhinpatel/">LinkedIn</a></li>
+    <li><a href="mailto:ruhinpatel323@gmail.com">Email</a></li>
+    <li><a href="Ruhin_Patel_Resume.pdf">Resume (PDF)</a></li>
+  </ul></nav>
+  <figure class="sieve">
+    <svg class="marks" viewBox="1.2 0 297.6 13" role="img" aria-label="A row of 30 marks, one for each sample job posting in the order it arrives. 9 are solid, meaning kept. 21 are hollow, meaning dropped."><rect class="s" x="1.5" y="1.5" width="7" height="10"/><rect class="o" x="11.5" y="1.5" width="7" height="10"/><rect class="o" x="21.5" y="1.5" width="7" height="10"/><rect class="o" x="31.5" y="1.5" width="7" height="10"/><rect class="o" x="41.5" y="1.5" width="7" height="10"/><rect class="s" x="51.5" y="1.5" width="7" height="10"/><rect class="o" x="61.5" y="1.5" width="7" height="10"/><rect class="o" x="71.5" y="1.5" width="7" height="10"/><rect class="s" x="81.5" y="1.5" width="7" height="10"/><rect class="o" x="91.5" y="1.5" width="7" height="10"/><rect class="o" x="101.5" y="1.5" width="7" height="10"/><rect class="o" x="111.5" y="1.5" width="7" height="10"/><rect class="o" x="121.5" y="1.5" width="7" height="10"/><rect class="o" x="131.5" y="1.5" width="7" height="10"/><rect class="o" x="141.5" y="1.5" width="7" height="10"/><rect class="o" x="151.5" y="1.5" width="7" height="10"/><rect class="o" x="161.5" y="1.5" width="7" height="10"/><rect class="s" x="171.5" y="1.5" width="7" height="10"/><rect class="s" x="181.5" y="1.5" width="7" height="10"/><rect class="o" x="191.5" y="1.5" width="7" height="10"/><rect class="s" x="201.5" y="1.5" width="7" height="10"/><rect class="o" x="211.5" y="1.5" width="7" height="10"/><rect class="o" x="221.5" y="1.5" width="7" height="10"/><rect class="s" x="231.5" y="1.5" width="7" height="10"/><rect class="o" x="241.5" y="1.5" width="7" height="10"/><rect class="s" x="251.5" y="1.5" width="7" height="10"/><rect class="o" x="261.5" y="1.5" width="7" height="10"/><rect class="o" x="271.5" y="1.5" width="7" height="10"/><rect class="o" x="281.5" y="1.5" width="7" height="10"/><rect class="s" x="291.5" y="1.5" width="7" height="10"/></svg>
+    <figcaption>30 sample job postings in, 9 worth reading. Solid marks are the ones my job pipeline kept.</figcaption>
+  </figure>
+</header>
+<main>
+<section aria-labelledby="projects">
+<h2 id="projects">Projects</h2>
+
+<article class="proj">
+  <div class="in">
+    <h3>Job Discovery and Ranking Pipeline</h3>
+    <ul class="links"><li><a href="https://ruhinpatel.github.io/job-discovery-pipeline/">Live demo</a></li><li><a href="https://github.com/ruhinpatel/job-discovery-pipeline">Code<span class="vh"> for the job pipeline</span></a></li></ul>
+    <p><strong>Problem.</strong> Job postings arrive from many sources, and most are duplicates, reposts or roles the candidate is not eligible for. A person can only act on a few each day.</p>
+    <p><strong>What I built.</strong> A Python pipeline that puts postings into one format, drops roles already handled, removes ineligible ones, and scores the rest with a visible breakdown. A person reviews the ranked list and makes every decision. It has 199 automated tests.</p>
+  </div>
+  <div class="out">
+    <strong class="tag">Result.</strong>
+    <p class="lead">Real postings exposed two bugs my sample data had hidden.</p>
+    <p>On the demo’s 30 synthetic postings, 9 reach the review list. I then ran it on hundreds of live postings from a public job board. One bug wrongly rejected about 146 postings that listed more than one location. The other used the wrong form of company names, so roles I had already handled could reappear. I fixed both and added tests.</p>
+    <figure>
+      <figcaption class="vh">How 30 postings become 9. At each step, solid marks stay and hollow marks are dropped.</figcaption>
+      <ol class="funnel">
+<li><span class="lab"><b>30</b> postings in</span><svg class="marks" viewBox="1.2 0 297.6 13" aria-hidden="true" focusable="false"><rect class="s" x="1.5" y="1.5" width="7" height="10"/><rect class="s" x="11.5" y="1.5" width="7" height="10"/><rect class="s" x="21.5" y="1.5" width="7" height="10"/><rect class="s" x="31.5" y="1.5" width="7" height="10"/><rect class="s" x="41.5" y="1.5" width="7" height="10"/><rect class="s" x="51.5" y="1.5" width="7" height="10"/><rect class="s" x="61.5" y="1.5" width="7" height="10"/><rect class="s" x="71.5" y="1.5" width="7" height="10"/><rect class="s" x="81.5" y="1.5" width="7" height="10"/><rect class="s" x="91.5" y="1.5" width="7" height="10"/><rect class="s" x="101.5" y="1.5" width="7" height="10"/><rect class="s" x="111.5" y="1.5" width="7" height="10"/><rect class="s" x="121.5" y="1.5" width="7" height="10"/><rect class="s" x="131.5" y="1.5" width="7" height="10"/><rect class="s" x="141.5" y="1.5" width="7" height="10"/><rect class="s" x="151.5" y="1.5" width="7" height="10"/><rect class="s" x="161.5" y="1.5" width="7" height="10"/><rect class="s" x="171.5" y="1.5" width="7" height="10"/><rect class="s" x="181.5" y="1.5" width="7" height="10"/><rect class="s" x="191.5" y="1.5" width="7" height="10"/><rect class="s" x="201.5" y="1.5" width="7" height="10"/><rect class="s" x="211.5" y="1.5" width="7" height="10"/><rect class="s" x="221.5" y="1.5" width="7" height="10"/><rect class="s" x="231.5" y="1.5" width="7" height="10"/><rect class="s" x="241.5" y="1.5" width="7" height="10"/><rect class="s" x="251.5" y="1.5" width="7" height="10"/><rect class="s" x="261.5" y="1.5" width="7" height="10"/><rect class="s" x="271.5" y="1.5" width="7" height="10"/><rect class="s" x="281.5" y="1.5" width="7" height="10"/><rect class="s" x="291.5" y="1.5" width="7" height="10"/></svg></li>
+<li><span class="lab"><b>6</b> already handled</span><svg class="marks" viewBox="1.2 0 297.6 13" aria-hidden="true" focusable="false"><rect class="s" x="1.5" y="1.5" width="7" height="10"/><rect class="s" x="11.5" y="1.5" width="7" height="10"/><rect class="s" x="21.5" y="1.5" width="7" height="10"/><rect class="s" x="31.5" y="1.5" width="7" height="10"/><rect class="s" x="41.5" y="1.5" width="7" height="10"/><rect class="s" x="51.5" y="1.5" width="7" height="10"/><rect class="s" x="61.5" y="1.5" width="7" height="10"/><rect class="o" x="71.5" y="1.5" width="7" height="10"/><rect class="s" x="81.5" y="1.5" width="7" height="10"/><rect class="o" x="91.5" y="1.5" width="7" height="10"/><rect class="s" x="101.5" y="1.5" width="7" height="10"/><rect class="s" x="111.5" y="1.5" width="7" height="10"/><rect class="s" x="121.5" y="1.5" width="7" height="10"/><rect class="o" x="131.5" y="1.5" width="7" height="10"/><rect class="s" x="141.5" y="1.5" width="7" height="10"/><rect class="s" x="151.5" y="1.5" width="7" height="10"/><rect class="s" x="161.5" y="1.5" width="7" height="10"/><rect class="s" x="171.5" y="1.5" width="7" height="10"/><rect class="s" x="181.5" y="1.5" width="7" height="10"/><rect class="s" x="191.5" y="1.5" width="7" height="10"/><rect class="s" x="201.5" y="1.5" width="7" height="10"/><rect class="o" x="211.5" y="1.5" width="7" height="10"/><rect class="o" x="221.5" y="1.5" width="7" height="10"/><rect class="s" x="231.5" y="1.5" width="7" height="10"/><rect class="s" x="241.5" y="1.5" width="7" height="10"/><rect class="s" x="251.5" y="1.5" width="7" height="10"/><rect class="s" x="261.5" y="1.5" width="7" height="10"/><rect class="o" x="271.5" y="1.5" width="7" height="10"/><rect class="s" x="281.5" y="1.5" width="7" height="10"/><rect class="s" x="291.5" y="1.5" width="7" height="10"/></svg></li>
+<li><span class="lab"><b>11</b> not eligible</span><svg class="marks" viewBox="1.2 0 297.6 13" aria-hidden="true" focusable="false"><rect class="s" x="1.5" y="1.5" width="7" height="10"/><rect class="s" x="11.5" y="1.5" width="7" height="10"/><rect class="o" x="21.5" y="1.5" width="7" height="10"/><rect class="o" x="31.5" y="1.5" width="7" height="10"/><rect class="o" x="41.5" y="1.5" width="7" height="10"/><rect class="s" x="51.5" y="1.5" width="7" height="10"/><rect class="o" x="61.5" y="1.5" width="7" height="10"/><rect class="s" x="81.5" y="1.5" width="7" height="10"/><rect class="o" x="101.5" y="1.5" width="7" height="10"/><rect class="o" x="111.5" y="1.5" width="7" height="10"/><rect class="s" x="121.5" y="1.5" width="7" height="10"/><rect class="o" x="141.5" y="1.5" width="7" height="10"/><rect class="o" x="151.5" y="1.5" width="7" height="10"/><rect class="s" x="161.5" y="1.5" width="7" height="10"/><rect class="s" x="171.5" y="1.5" width="7" height="10"/><rect class="s" x="181.5" y="1.5" width="7" height="10"/><rect class="o" x="191.5" y="1.5" width="7" height="10"/><rect class="s" x="201.5" y="1.5" width="7" height="10"/><rect class="s" x="231.5" y="1.5" width="7" height="10"/><rect class="o" x="241.5" y="1.5" width="7" height="10"/><rect class="s" x="251.5" y="1.5" width="7" height="10"/><rect class="s" x="261.5" y="1.5" width="7" height="10"/><rect class="o" x="281.5" y="1.5" width="7" height="10"/><rect class="s" x="291.5" y="1.5" width="7" height="10"/></svg></li>
+<li><span class="lab"><b>4</b> duplicates</span><svg class="marks" viewBox="1.2 0 297.6 13" aria-hidden="true" focusable="false"><rect class="s" x="1.5" y="1.5" width="7" height="10"/><rect class="o" x="11.5" y="1.5" width="7" height="10"/><rect class="s" x="51.5" y="1.5" width="7" height="10"/><rect class="s" x="81.5" y="1.5" width="7" height="10"/><rect class="o" x="121.5" y="1.5" width="7" height="10"/><rect class="o" x="161.5" y="1.5" width="7" height="10"/><rect class="s" x="171.5" y="1.5" width="7" height="10"/><rect class="s" x="181.5" y="1.5" width="7" height="10"/><rect class="s" x="201.5" y="1.5" width="7" height="10"/><rect class="s" x="231.5" y="1.5" width="7" height="10"/><rect class="s" x="251.5" y="1.5" width="7" height="10"/><rect class="o" x="261.5" y="1.5" width="7" height="10"/><rect class="s" x="291.5" y="1.5" width="7" height="10"/></svg></li>
+<li class=end><span class="lab"><b>9</b> left to review</span><svg class="marks" viewBox="1.2 0 297.6 13" aria-hidden="true" focusable="false"><rect class="s" x="1.5" y="1.5" width="7" height="10"/><rect class="s" x="51.5" y="1.5" width="7" height="10"/><rect class="s" x="81.5" y="1.5" width="7" height="10"/><rect class="s" x="171.5" y="1.5" width="7" height="10"/><rect class="s" x="181.5" y="1.5" width="7" height="10"/><rect class="s" x="201.5" y="1.5" width="7" height="10"/><rect class="s" x="231.5" y="1.5" width="7" height="10"/><rect class="s" x="251.5" y="1.5" width="7" height="10"/><rect class="s" x="291.5" y="1.5" width="7" height="10"/></svg></li>
+      </ol>
+    </figure>
+  </div>
+</article>
+
+<article class="proj">
+  <div class="in">
+    <h3>MADNESS Performance Pipeline</h3>
+    <ul class="links"><li><a href="https://github.com/ruhinpatel/madness-perf-pipeline">Code<span class="vh"> for the MADNESS performance pipeline</span></a></li></ul>
+    <p><strong>Problem.</strong> MADNESS is a C++ quantum chemistry code with many settings, and people often choose them by habit because there is little data to go on.</p>
+    <p><strong>What I built.</strong> A Python pipeline that turns one config file into a set of Slurm jobs on a computing cluster, then collects the timings into one dataset. I have used it for more than 150 runs.</p>
+  </div>
+  <div class="out">
+    <strong class="tag">Result.</strong>
+    <p class="lead">More processes did not mean faster.</p>
+    <p>On the same 96 cores, 16 MPI processes were slower than 2 for all five small molecules I tested, by 11% to 65%. Four processes were fastest for four of the five. The likely cause is the cost of communication between processes.</p>
+    <figure>
+    <table>
+      <caption>Run time in seconds, lower is better. The solid cell is the fastest in each row.</caption>
+      <thead><tr><th scope="col">Molecule</th><th scope="col">2 processes</th><th scope="col">4<span class="vh"> processes</span></th><th scope="col">8<span class="vh"> processes</span></th><th scope="col">16<span class="vh"> processes</span></th></tr></thead>
+      <tbody>
+<tr><th scope="row">CH<sub>4</sub></th><td><span class="t">364</span></td><td><span class="fast">288<span class=vh> (fastest)</span></span></td><td><span class="t">315</span></td><td><span class="t">481</span></td></tr>
+<tr><th scope="row">NH<sub>3</sub></th><td><span class="t">351</span></td><td><span class="fast">291<span class=vh> (fastest)</span></span></td><td><span class="t">324</span></td><td><span class="t">495</span></td></tr>
+<tr><th scope="row">H<sub>2</sub>O</th><td><span class="t">394</span></td><td><span class="fast">334<span class=vh> (fastest)</span></span></td><td><span class="t">372</span></td><td><span class="t">650</span></td></tr>
+<tr><th scope="row">C<sub>2</sub>H<sub>2</sub></th><td><span class="t">527</span></td><td><span class="t">399</span></td><td><span class="fast">394<span class=vh> (fastest)</span></span></td><td><span class="t">604</span></td></tr>
+<tr><th scope="row">C<sub>2</sub>H<sub>4</sub></th><td><span class="t">612</span></td><td><span class="fast">483<span class=vh> (fastest)</span></span></td><td><span class="t">484</span></td><td><span class="t">680</span></td></tr>
+      </tbody>
+    </table>
+    </figure>
+  </div>
+</article>
+
+<article class="proj">
+  <div class="in">
+    <h3>Yelp Sentiment Analysis with Explainable AI</h3>
+    <ul class="links"><li><a href="https://github.com/ruhinpatel/yelp-sentiment-xai">Code<span class="vh"> for the Yelp sentiment project</span></a></li></ul>
+    <p><strong>Problem.</strong> A model can label a review positive or negative without showing why.</p>
+    <p><strong>What I built.</strong> A classifier trained on a balanced set of 20,000 Yelp reviews, with SHAP, LIME, partial dependence and anchor explanations to show what drives its predictions.</p>
+  </div>
+  <div class="out">
+    <strong class="tag">Result.</strong>
+    <p class="lead">The tone of the text mattered most.</p>
+    <p>The reviewer’s own average rating came second, ahead of the remaining text features. Adding sentiment, TF-IDF and readability features raised Random Forest accuracy from 70% to 79%, and tuning brought it to 80% on 4,000 held-out reviews.</p>
+  </div>
+</article>
+</section>
+
+<section aria-labelledby="experience">
+<h2 id="experience">Experience</h2>
+<article class="job">
+  <div>
+    <h3>Stony Brook University, Institute for Advanced Computational Science (IACS)</h3>
+    <p class="role"><strong>Research Support Specialist</strong><span>September 2025 to present</span></p>
+    <p class="role"><strong>Student Research Assistant</strong><span>February 2025 to September 2025</span></p>
+  </div>
+  <ul class="did">
+    <li>Built the MADNESS performance pipeline described above.</li>
+    <li>Trained a 3-million-parameter PyTorch model on more than 989,000 samples to test whether local density features could cut the chemistry solver’s iteration count. They could not.</li>
+    <li>Extracted and labeled 23,089 C++ functions from source code, then used them to fine-tune a 7B CodeLlama model with LoRA. Held-out perplexity was 8.09.</li>
+    <li>Wrote code to save and load MADNESS functions in HDF5, with a roundtrip test. This work is in my fork, not the main project.</li>
+    <li>Built a Python MCP server with 13 tools for inspecting HDF5 files and managing Slurm jobs over SSH.</li>
+  </ul>
+</article>
+<article class="job">
+  <div>
+    <h3>Yoloh Inc.</h3>
+    <p class="role"><strong>Data Scientist Intern</strong><span>May 2024 to January 2025</span></p>
+  </div>
+  <ul class="did">
+    <li>Built and deployed a FastAPI service on AWS Lambda that returns versioned, validated JSON for an insurance platform.</li>
+    <li>Built a document pipeline with AWS Textract, Llama-2 and GPT-4 that extracts fields, checks them against rules and sends uncertain ones to a person.</li>
+  </ul>
+</article>
+</section>
+
+<section aria-labelledby="education">
+<h2 id="education">Education</h2>
+<article class="job">
+  <div>
+    <h3>MS in Data Science</h3>
+    <p class="role">Stony Brook University<span>May 2025</span></p>
+  </div>
+</article>
+</section>
+</main>
+<footer>
+  <nav aria-label="Profile links, repeated"><ul class="links">
+    <li><a href="https://github.com/ruhinpatel">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/ruhinpatel/">LinkedIn</a></li>
+    <li><a href="mailto:ruhinpatel323@gmail.com">Email</a></li>
+    <li><a href="Ruhin_Patel_Resume.pdf">Resume (PDF)</a></li>
+  </ul></nav>
+</footer>
+</div>
+</body>
+</html>
